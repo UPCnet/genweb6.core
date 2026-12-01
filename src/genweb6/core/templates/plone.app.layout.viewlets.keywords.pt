@@ -5,9 +5,9 @@
 
   <div class="viewlet keywords-viewlet">
 
-    <header class="card-title section-heading d-none" i18n:translate="section_keywords_heading">
+    <h2 class="card-title section-heading visually-hidden" i18n:translate="section_keywords_heading">
       Keywords
-    </header>
+    </h2>
 
     <tal:repeat tal:repeat="category categories">
 

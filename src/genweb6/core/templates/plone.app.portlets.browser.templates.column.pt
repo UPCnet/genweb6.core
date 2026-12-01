@@ -18,7 +18,7 @@
            i18n:attributes="title"
            tal:attributes="href string:${view/base_url}/@@manage-portlets">
 
-            <span class="icon-cog"></span>
+            <span class="icon-cog" aria-hidden="true"></span>
 
             <tal:adminPortlets i18n:translate="manage_portlets_link">
                 Manage portlets

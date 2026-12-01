@@ -55,7 +55,7 @@
 
                 <li class="" tal:attributes="class python:mode=='past' and 'selected select-past' or 'select-past'">
 
-                    <span class="fa-stack smaller">
+                    <span class="fa-stack smaller" aria-hidden="true">
                         <i class="fa-regular fa-calendar fa-stack-2x"></i>
                         <i class="fa-solid fa-arrow-left fa-stack-1x"></i>
                     </span>
@@ -67,7 +67,7 @@
 
                 <li class="select-today">
 
-                    <span class="fa-stack smaller">
+                    <span class="fa-stack smaller" aria-hidden="true">
                         <i class="fa-regular fa-calendar fa-stack-2x"></i>
                         <p class="calendar-day" tal:content="view/today_day">0</p>
                     </span>
@@ -79,7 +79,7 @@
 
                 <li class="" tal:attributes="class python:mode=='future' and 'selected select-future' or 'select-future'">
 
-                    <span class="fa-stack smaller">
+                    <span class="fa-stack smaller" aria-hidden="true">
                         <i class="fa-regular fa-calendar fa-stack-2x"></i>
                         <i class="fa-solid fa-arrow-right fa-stack-1x"></i>
                     </span>
@@ -96,7 +96,7 @@
                     <a class="mode_ical"  href="" tal:attributes="href view/ical_url"
                        title="Download this event in iCal format"
                        i18n:attributes="title title_add_to_ical;">
-                    <i class="bi bi-calendar-plus pe-1"></i>
+                    <i class="bi bi-calendar-plus pe-1" aria-hidden="true"></i>
                     <span i18n:translate="label_add_to_ical">iCal</span></a>
                 </li>
             </ul>

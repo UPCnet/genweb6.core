@@ -18,10 +18,10 @@
 
     <tal:block tal:condition="context/icon | nothing">
 
-        <i tal:condition="not:context/icon_large"
+        <i aria-hidden="true" tal:condition="not:context/icon_large"
            tal:attributes="class string:bi ${context/icon}"></i>
 
-        <i tal:condition="context/icon_large"
+        <i aria-hidden="true" tal:condition="context/icon_large"
            tal:attributes="class string:bi ${context/icon} icon-large"></i>
 
     </tal:block>

@@ -4,8 +4,6 @@
      xmlns:tal="http://xml.zope.org/namespaces/tal"
      class="row"
      id="babel-edit"
-     lang="en"
-     xml:lang="en"
      tal:define="
        pamutils context/@@babel_utils;
      "

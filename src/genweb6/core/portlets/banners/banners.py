@@ -11,6 +11,8 @@ from zope.interface import implementer
 from genweb6.core import _
 from genweb6.core import utils
 
+import secrets
+
 
 def validate_count(value):
     if value < 1 or value > 10:
@@ -67,6 +69,11 @@ class Renderer(base.Renderer):
     """
 
     render = ViewPageTemplateFile('banners.pt')
+
+    @property
+    def token(self):
+        # id únic per portlet: n'hi pot haver més d'un a la mateixa pàgina.
+        return 't' + secrets.token_hex(8)
 
     def portal_url(self):
         return self.portal().absolute_url()

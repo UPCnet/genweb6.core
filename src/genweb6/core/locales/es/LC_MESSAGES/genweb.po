@@ -2485,3 +2485,7 @@ msgstr "Vinculación"
 #: ../templates/plone.app.multilingual.browser.templates.modify_translations.pt
 msgid "th_translation_actions"
 msgstr "Acciones"
+
+#. Default: "Contents listing"
+msgid "label_listing_tabular"
+msgstr "Listado de contenidos"

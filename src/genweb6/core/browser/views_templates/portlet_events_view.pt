@@ -11,7 +11,7 @@
 
       <h2 i18n:domain="genweb">
         <tal:block i18n:translate="genweb-agenda">Agenda</tal:block>
-        <span class="icon-calendar large-icon pull-right"></span>
+        <span class="icon-calendar large-icon pull-right" aria-hidden="true"></span>
       </h2>
 
       <ul class="unstyled">
@@ -25,9 +25,7 @@
           <time class="smaller"
                 tal:attributes="datetime event/date_start">
             <tal:repl tal:replace="event/day_start">28</tal:repl>
-            <abbr rel="tooltip"
-                  data-placement="left"
-                  tal:attributes="title event/month_start"
+            <abbr tal:attributes="title event/month_start"
                   tal:content="event/month_start_abbr">
             </abbr>
           </time>
@@ -36,9 +34,7 @@
                 class="smaller"
                 tal:attributes="datetime event/date_end">
             <tal:repl tal:replace="event/day_end">30</tal:repl>
-            <abbr rel="tooltip"
-                  data-placement="left"
-                  tal:attributes="title event/month_end"
+            <abbr tal:attributes="title event/month_end"
                   tal:content="event/month_end_abbr">
             </abbr>
           </time>

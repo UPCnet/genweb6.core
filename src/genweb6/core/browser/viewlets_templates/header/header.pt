@@ -133,7 +133,7 @@
                 metal:use-macro="context/@@macros-genweb-searchBox/search"></tal:block>
         </div>
 
-        <div id="portal-navbar-mobile" class="d-none ms-auto" role="navigation">
+        <div id="portal-navbar-mobile" class="d-none ms-auto">
 
             <nav class="navbar navbar-dark"
                  i18n:domain="genweb"
@@ -155,7 +155,7 @@
 
                         <div class="offcanvas-header">
 
-                            <p class="h5" i18n:domain="genweb" i18n:translate="label_menu">Menú</p>
+                            <p class="h5" id="gwMobileNavbarLabel" i18n:domain="genweb" i18n:translate="label_menu">Menú</p>
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
                                     i18n:domain="genweb"
                                     i18n:attributes="aria-label btn_close"></button>

@@ -3,7 +3,7 @@
 
   <div class="alert alert-warning" role="alert"
        tal:condition="check_configuration_error">
-    <i class="fw-bold bi bi-exclamation-triangle"></i>
+    <i class="fw-bold bi bi-exclamation-triangle" aria-hidden="true"></i>
     <span class="fw-bold">Error:</span>
     <span tal:content="check_configuration_error"></span>
   </div>

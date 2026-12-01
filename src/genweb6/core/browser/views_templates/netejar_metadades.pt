@@ -54,7 +54,8 @@
             <strong>Important:</strong> No pugis PDFs encriptats o protegits amb contrasenya, ja que el servei no podrà processar-los correctament.
           </p>
         </form>
-        <iframe id="download-iframe" name="download-iframe" class="netejar-metadades__download-iframe"></iframe>
+        <iframe id="download-iframe" name="download-iframe" class="netejar-metadades__download-iframe"
+                aria-hidden="true" tabindex="-1"></iframe>
       </tal:condition>
       <tal:condition condition="python: view.is_anonymous()">
         <p class="upc-text" i18n:translate="neteja_metadades_login_required">

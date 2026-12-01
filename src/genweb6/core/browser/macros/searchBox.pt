@@ -39,7 +39,8 @@
             <input id="searchbox_currentfolder_only" class="d-none"  
                    type="checkbox" name="path" checked="checked"
                    tal:condition="custom_search/path"
-                   tal:attributes="value custom_search/path">
+                   tal:attributes="id string:searchbox_currentfolder_only${search_id};
+                                   value custom_search/path">
 
         </tal:block>
 

@@ -4,7 +4,7 @@
   <a class="btn btn-secondary"
      tal:attributes="href view/managePortletsURL">
 
-   <span class="icon-cog"></span>
+   <span class="icon-cog" aria-hidden="true"></span>
 
    <tal:adminPortlets i18n:domain="genweb"
                       i18n:translate="manage_homeportlets_link">

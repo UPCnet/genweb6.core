@@ -20,7 +20,11 @@
 
       <div metal:use-macro="context/batch_macros/macros/navigation" />
 
-      <div class="table-responsive">
+      <div class="table-responsive" tabindex="0" role="region"
+           aria-labelledby="listing-tabular-label">
+
+        <span id="listing-tabular-label" class="visually-hidden"
+              i18n:domain="genweb" i18n:translate="label_listing_tabular">Contents listing</span>
 
         <tal:comment replace="nothing">
           Añadimos class align-middle
