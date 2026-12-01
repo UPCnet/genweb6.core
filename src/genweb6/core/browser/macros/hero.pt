@@ -21,10 +21,18 @@
                      img_hero_alt python:getattr(header_config, 'full_hero_image_alt_' + pref_lang, ' ');
                      hero_description python:getattr(header_config, 'html_description_' + pref_lang, '')">
 
-        <div tal:condition="is_new_style" role="heading" aria-level="1">
-            <h1 tal:condition="hero_title" accesskey="1">
-                <tal:block tal:replace="structure hero_title"></tal:block>
-            </h1>
+        <!--! Estil nou: el títol del hero és h1 només a la home (a la resta de
+             pàgines el h1 és el del contingut), com a l'estil antic. -->
+        <div tal:condition="is_new_style"
+             tal:define="isHomepage view/isHomepage">
+            <tal:title tal:condition="hero_title">
+                <h1 tal:condition="isHomepage" accesskey="1">
+                    <tal:block tal:replace="structure hero_title"></tal:block>
+                </h1>
+                <div class="h1" tal:condition="not:isHomepage">
+                    <tal:block tal:replace="structure hero_title"></tal:block>
+                </div>
+            </tal:title>
             <div class="h2" tal:condition="hero_description">
                 <tal:block tal:replace="structure hero_description"></tal:block>
             </div>
@@ -35,14 +43,14 @@
             <section class="bullet-image"
                      tal:condition="python:heroImage and 'text-hero' not in style and 'full-pretty-image-hero' not in style">
 
-                <a tal:condition="python:'linkable-hero' in style"
-                   tal:attributes="href python:getattr(header_config, 'full_hero_image_url_' + pref_lang, '');
-                                   title python:getattr(header_config, 'full_hero_image_text_' + pref_lang, '')"
+                <tal:link tal:define="link_text python:(getattr(header_config, 'full_hero_image_text_' + pref_lang, '') or '').strip()">
+                <!--! Sense text no hi ha nom accessible: llavors no es pinta l'enllaç. -->
+                <a tal:condition="python:'linkable-hero' in style and link_text"
+                   tal:attributes="href python:getattr(header_config, 'full_hero_image_url_' + pref_lang, '')"
                    target="_blank" href="#"
                    class="wrapper-img-link">
-                  <span class="visually-hidden"
-                        tal:content="python:getattr(header_config, 'full_hero_image_text_' + pref_lang, '')"></span>
-                </a>
+                  <span class="visually-hidden" tal:content="link_text"></span><span class="visually-hidden"> (<tal:nw i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
+                </tal:link>
 
                 <img alt=""
                      tal:attributes="src heroImage;
@@ -68,14 +76,15 @@
 
             <section>
 
-                <a tal:condition="python:'linkable-hero' in style"
-                   tal:attributes="href python:getattr(header_config, 'full_hero_image_url_' + pref_lang, '');
-                                   title img_hero_alt|nothing"
+                <tal:link tal:define="link_text python:(img_hero_alt or '').strip()">
+                <!--! Sense text no hi ha nom accessible: llavors no es pinta l'enllaç
+                     (per defecte img_hero_alt val ' '). -->
+                <a tal:condition="python:'linkable-hero' in style and link_text"
+                   tal:attributes="href python:getattr(header_config, 'full_hero_image_url_' + pref_lang, '')"
                    target="_blank" href="#"
                    class="wrapper-img-link">
-                  <span class="visually-hidden"
-                        tal:content="python:img_hero_alt if img_hero_alt else ''"></span>
-                </a>
+                  <span class="visually-hidden" tal:content="link_text"></span><span class="visually-hidden"> (<tal:nw i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
+                </tal:link>
 
                 <img alt=""
                      tal:condition="python:heroImage and 'text-hero' not in style and 'full-pretty-image-hero' not in style and 'pretty-image' in style"
@@ -114,9 +123,12 @@
 
         </div>
 
-        <a href="#" class="down-hero" tal:condition="python:'full-pretty-image-hero' in style">
-            <i class="bi bi-arrow-down-circle-fill"></i>
-        </a>
+        <!--! Acció (no enllaç): baixa fins al contingut i hi porta el focus (header.js). -->
+        <button type="button" class="down-hero"
+                tal:condition="python:'full-pretty-image-hero' in style">
+            <i class="bi bi-arrow-down-circle-fill" aria-hidden="true"></i>
+            <span class="visually-hidden" i18n:translate="">Anar al contingut principal</span>
+        </button>
 
     </div>
 

@@ -41,7 +41,15 @@
              use_dropdown python:max_nr_of_buttons and max_nr_of_buttons &lt; len(languages);
            "
       >
+        <!--! A11y: el select d'idioma necessita etiqueta -->
+        <label class="visually-hidden"
+               for="babel-language-selector"
+               tal:condition="use_dropdown"
+               i18n:domain="genweb"
+               i18n:translate="label_babel_language_selector"
+        >Idioma de la traducció</label>
         <select name="language_selector"
+                id="babel-language-selector"
                 tal:condition="use_dropdown"
         >
           <option tal:repeat="lang languages"

@@ -16,35 +16,36 @@
   <metal:block metal:define-macro="timeyear">
     <tal:omit-tag tal:content="day">22</tal:omit-tag>
     <span tal:content="month" class="event-months">novembre</span>
-    <p tal:content="year" class="event-years">2022</p>
+    <!--! span (no p): és dins d'un <time>, que només admet contingut en línia. -->
+    <span tal:content="year" class="event-years">2022</span>
   </metal:block>
 
   <metal:block metal:define-macro="firstday">
-    <time class='event-days' tal:define="day item/firstday; month item/firstmonth">
+    <time class='event-days' tal:attributes="datetime item/firstdate_iso|nothing" tal:define="day item/firstday; month item/firstmonth">
       <tal:block metal:use-macro="context/@@macros-genweb/time"></tal:block>
     </time>
   </metal:block>
 
   <metal:block metal:define-macro="firstdayyear">
-    <time class='event-days' tal:define="day item/firstday; month item/firstmonth; year item/firstyear">
+    <time class='event-days' tal:attributes="datetime item/firstdate_iso|nothing" tal:define="day item/firstday; month item/firstmonth; year item/firstyear">
       <tal:block metal:use-macro="context/@@macros-genweb/timeyear"></tal:block>
     </time>
   </metal:block>
 
   <metal:block metal:define-macro="firstdayonly">
-    <time class='event-days' tal:define="day item/firstday;">
+    <time class='event-days' tal:attributes="datetime item/firstdate_iso|nothing" tal:define="day item/firstday;">
       <tal:block metal:use-macro="context/@@macros-genweb/day"></tal:block>
     </time>
   </metal:block>
 
   <metal:block metal:define-macro="lastday">
-    <time class='event-days' tal:define="day item/lastday; month item/lastmonth">
+    <time class='event-days' tal:attributes="datetime item/lastdate_iso|nothing" tal:define="day item/lastday; month item/lastmonth">
       <tal:block metal:use-macro="context/@@macros-genweb/time"></tal:block>
     </time>
   </metal:block>
 
   <metal:block metal:define-macro="lastdayyear">
-    <time class='event-days' tal:define="day item/lastday; month item/lastmonth; year item/lastyear">
+    <time class='event-days' tal:attributes="datetime item/lastdate_iso|nothing" tal:define="day item/lastday; month item/lastmonth; year item/lastyear">
       <tal:block metal:use-macro="context/@@macros-genweb/timeyear"></tal:block>
     </time>
   </metal:block>

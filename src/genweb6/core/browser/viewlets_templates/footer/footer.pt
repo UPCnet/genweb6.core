@@ -23,50 +23,39 @@
                         </span>
                         <a tal:attributes="href link/url;
                                            target link/target">
-                            <img title="genweb UPC" alt="genweb UPC" lang="en" class="logoGenwebUPC" loading="lazy"
-                                 tal:attributes="src string:${view/root_url}/++theme++genweb6.theme/img/genwebUPC.webp" />
-                        </a>
+                            <img alt="genweb UPC" lang="en" class="logoGenwebUPC" loading="lazy"
+                                 tal:attributes="src string:${view/root_url}/++theme++genweb6.theme/img/genwebUPC.webp" /><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
 
                     <li tal:define="link links/contact"
                         tal:condition="link">
                         <a tal:attributes="href link/url;
                                            target link/target"
-                           accesskey="9"
-                           i18n:domain="genweb"
-                           i18n:translate="">
-                            Contacte amb nosaltres
-                        </a>
+                           accesskey="9">
+                            <span i18n:domain="genweb" i18n:translate="">Contacte amb nosaltres</span><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
 
                     <li tal:define="link links/sitemap"
                         tal:condition="link">
                         <a tal:attributes="href link/url;
                                            target link/target"
-                           accesskey="3"
-                           i18n:domain="plone"
-                           i18n:translate="Site Map">
-                            Site Map
-                        </a>
+                           accesskey="3">
+                            <span i18n:domain="plone" i18n:translate="Site Map">Site Map</span><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
 
                     <li tal:define="link links/accessibility"
                         tal:condition="link">
                         <a tal:attributes="href link/url;
                                            target link/target"
-                           accesskey="0"
-                           i18n:translate="genweb-accessibility">
-                            Accessibilitat
-                        </a>
+                           accesskey="0">
+                            <span i18n:translate="genweb-accessibility">Accessibilitat</span><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
 
                     <li tal:define="link links/disclaimer"
                         tal:condition="link">
                         <a tal:attributes="href link/url;
-                                           target link/target"
-                           i18n:translate="genweb-disclaimer">
-                            Disclaimer
-                        </a>
+                                           target link/target">
+                            <span i18n:translate="genweb-disclaimer">Disclaimer</span><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
 
                     <li
@@ -74,9 +63,8 @@
                         tal:condition="link">
                         <a tal:attributes="href link/url;
                                            target link/target;
-                                           onClick link/onClick" i18n:translate="cookie_policy">
-                            Cookie Policy
-                        </a>
+                                           onClick link/onClick">
+                            <span i18n:translate="cookie_policy">Cookie Policy</span><span class="visually-hidden" tal:condition="python:link.get('target') == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                     </li>
                 </ul>
             </nav>

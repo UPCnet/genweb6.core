@@ -12,14 +12,14 @@
                 <li class="" tal:attributes="class python:mode=='day' and 'selected select-day' or 'select-day'">
 
                     <a class="prev_day"
-                       href="" tal:attributes="href view/prev_day_url">&lt;</a>
+                       href="" tal:attributes="href view/prev_day_url"><span aria-hidden="true">&lt;</span><span class="visually-hidden" i18n:translate="prev_day_link">Dia anterior</span></a>
 
                     <a class="mode_day"
                        href="" tal:attributes="href view/mode_day_url"
                        i18n:translate="mode_day_link">Day</a>
 
                     <a class="next_day"
-                       href="" tal:attributes="href view/next_day_url">&gt;</a>
+                       href="" tal:attributes="href view/next_day_url"><span aria-hidden="true">&gt;</span><span class="visually-hidden" i18n:translate="next_day_link">Dia següent</span></a>
 
                     <input id="event_listing_calendar" type="hidden" />
 
@@ -27,21 +27,25 @@
 
                 <li class="" tal:attributes="class python:mode=='week' and 'selected select-week' or 'select-week'">
 
-                  <a class="prev_week" href="" tal:attributes="href view/prev_week_url">&lt;</a>
+                  <a class="prev_week"
+                       href="" tal:attributes="href view/prev_week_url"><span aria-hidden="true">&lt;</span><span class="visually-hidden" i18n:translate="prev_week_link">Setmana anterior</span></a>
 
                   <a class="mode_week" href="" tal:attributes="href view/mode_week_url"  i18n:translate="mode_week_link">Week</a>
 
-                  <a class="next_week" href="" tal:attributes="href view/next_week_url">&gt;</a>
+                  <a class="next_week"
+                       href="" tal:attributes="href view/next_week_url"><span aria-hidden="true">&gt;</span><span class="visually-hidden" i18n:translate="next_week_link">Setmana següent</span></a>
 
                 </li>
 
                 <li class="" tal:attributes="class python:mode=='month' and 'selected select-month' or 'select-month'">
 
-                    <a class="prev_month" href="" tal:attributes="href view/prev_month_url">&lt;</a>
+                    <a class="prev_month"
+                       href="" tal:attributes="href view/prev_month_url"><span aria-hidden="true">&lt;</span><span class="visually-hidden" i18n:translate="prev_month_link">Mes anterior</span></a>
 
                     <a class="mode_month" href="" tal:attributes="href view/mode_month_url" i18n:translate="mode_month_link">Month</a>
 
-                    <a class="next_month" href="" tal:attributes="href view/next_month_url">&gt;</a>
+                    <a class="next_month"
+                       href="" tal:attributes="href view/next_month_url"><span aria-hidden="true">&gt;</span><span class="visually-hidden" i18n:translate="next_month_link">Mes següent</span></a>
 
                 </li>
 

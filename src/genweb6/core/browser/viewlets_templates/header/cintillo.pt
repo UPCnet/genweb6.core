@@ -5,7 +5,7 @@
 
     <div>
       <i tal:condition="info/icon" tal:attributes="class string:bi ${info/icon} me-1"></i>
-      <strong class="cintillo-title" tabindex="0" tal:content="structure info/title">Informació COVID-19</strong>
+      <strong class="cintillo-title" tal:content="structure info/title">Informació COVID-19</strong>
     </div>
 
     <div class="cintillo-body" tal:content="structure info/text">Text informatiu</div>

@@ -23,9 +23,12 @@
 
             <div class="mb-1">
 
-              <a class="contenttype-news-item state-published url" title="News Item"
-                tal:attributes="href data/getURL"
-                tal:content="new_title">Title</a>
+              <!--! Titular de l'ítem (h2 sota el h1 de la pàgina); es manté el div.mb-1 perquè l'estil de l'enllaç depèn d'aquest selector. -->
+              <h2 class="h5 mb-0">
+                <a class="contenttype-news-item state-published url"
+                  tal:attributes="href data/getURL"
+                  tal:content="new_title">Title</a>
+              </h2>
 
             </div>
 
@@ -39,10 +42,8 @@
 
           <div class="col-4 text-end" tal:condition="data/news_image_filename|nothing">
 
-            <a tal:attributes="href data/getURL;
-                               title new_title">
-
-              <span class="visually-hidden" tal:content="new_title">Title</span>
+            <!--! Enllaç duplicat del titular: fora del focus i del lector. -->
+            <a tal:attributes="href data/getURL" tabindex="-1" aria-hidden="true">
 
               <img class="image-responsive" aria-hidden="true"
                    tal:attributes="src string:${data/getURL}/@@images/image/preview;

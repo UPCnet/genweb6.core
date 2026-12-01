@@ -27,14 +27,16 @@
            class python:header and 'card-header' or 'card-header titleless';
          "
     >
-      <a class="tile"
-         tal:condition="header"
+      <!--! Titular del portlet amb l'aspecte de la capçalera de la card -->
+      <h2 class="portlet-title m-0"
+          tal:condition="header"
+      ><a class="tile"
          tal:content="header"
          tal:omit-tag="not:view/has_link"
          tal:attributes="
            href view/data/more_url;
          "
-      ></a>
+      ></a></h2>
     </div>
 
     <div class="card-body">

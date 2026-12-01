@@ -19,10 +19,9 @@
                 <a tal:attributes="href item/url; class string:${item/class} text-decoration-none d-flex; target item/open_link_in_new_window;">
                   <tal:block metal:use-macro="context/@@macros-tiles/n-destacats"></tal:block>
                   <div class="mt-2 d-flex justify-content-start flex-column">
-                    <p tal:content="item/title" class="mb-0 title">Title</p>
+                    <h3 tal:content="item/title" class="mb-0 title fw-normal lh-base text-body">Title</h3>
                     <p tal:content="structure item/description" class="text-truncate-4">Description</p>
-                  </div>
-                </a>
+                  </div><span class="visually-hidden" tal:condition="python:item['open_link_in_new_window'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
               </li>
             </ul>
           </div>

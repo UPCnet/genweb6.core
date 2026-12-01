@@ -23,14 +23,13 @@
 
           <div class="col">
 
-          <tal:comment replace="nothing">
-            Quitamos el h2 y dejamos el a dentro de un div como en la vista estandard
-          </tal:comment>
-
+          <!--! A11y: es recupera l'h2 de l'original, amb l'aspecte del div d'abans -->
           <div class="mb-1">
-            <a class="summary url" tal:attributes="href item_link; title item_type" tal:content="item_title">
-              Item Title
-            </a>
+            <h2 class="listing-item-title m-0 fs-6 fw-normal lh-base">
+              <a class="summary url" tal:attributes="href item_link; title item_type" tal:content="item_title">
+                Item Title
+              </a>
+            </h2>
           </div>
 
           <div class="mb-3">
@@ -49,8 +48,12 @@
               Añadir class read_more
             </tal:comment>
 
-            <a class="read_more" tal:attributes="href item_link" i18n:translate="read_more">
-              Read More&hellip;
+            <!--! A11y (2.4.4): text ocult amb el títol perquè l'enllaç s'entengui sol -->
+            <a class="read_more" tal:attributes="href item_link">
+              <span i18n:translate="read_more">Read More&hellip;</span>
+              <span class="visually-hidden"
+                    i18n:domain="genweb"
+                    i18n:translate="read_more_about">sobre <span i18n:name="title" tal:replace="item_title">Title</span></span>
             </a>
           </div>
 
@@ -58,10 +61,9 @@
 
           <div class="col-3" tal:condition="item_has_image">
 
-            <a tal:attributes="href item_link;
-                               title item_title">
-
-              <span class="visually-hidden" tal:content="item_title">Title</span>
+            <!--! A11y: la imatge duplica l'enllaç del títol; fora del focus i dels lectors -->
+            <a aria-hidden="true" tabindex="-1"
+               tal:attributes="href item_link">
 
               <tal:comment replace="nothing">
                 Cambiar tamaño de la imagen a preview, se cargaba con thumb y daba errores a parte

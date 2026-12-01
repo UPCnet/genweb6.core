@@ -6,9 +6,12 @@ carousels.forEach((carousel) => {
 
     var items = carousel.querySelectorAll('.carousel .carousel-item');
 
+    // Cada diapositiva mostra 4 targetes (clons de les següents). Amb menys de
+    // 4 resultats, només es clonen les que hi ha: sense targetes repetides.
+    const minPerSlide = Math.min(4, items.length);
+
     items.forEach((el) => {
 
-      const minPerSlide = 4;
       let next = el.nextElementSibling;
 
       for (var i=1; i<minPerSlide; i++) {

@@ -19,6 +19,7 @@ from zope.schema.vocabulary import SimpleTerm
 from zope.schema.vocabulary import SimpleVocabulary
 
 from genweb6.core import GenwebMessageFactory as _
+from genweb6.core.utils import toISODate
 from genweb6.core.utils import toLocalizedTime
 
 import random
@@ -288,6 +289,8 @@ class Renderer(base.Renderer):
 
             result_dicts.append(dict(
                 date=date,
+                date_iso=(toISODate(result.EffectiveDate())
+                          or toISODate(result.modified)),
                 description=self._summarize(result_description),
                 col=col,
                 image=result_image,

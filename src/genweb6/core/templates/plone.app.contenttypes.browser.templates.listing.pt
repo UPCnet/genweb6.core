@@ -51,10 +51,13 @@
 
                   <div class="col" metal:define-macro="listitem">
 
+                      <!--! A11y: titular de l'ítem (h2 sota l'h1 de la pàgina) amb l'aspecte d'abans -->
                       <div class="mb-1">
-                        <a tal:attributes="href python:item_link; class string:$item_type_class $item_wf_state_class url; title item_type" tal:content="python:item_title">
-                          Item Title
-                        </a>
+                        <h2 class="listing-item-title m-0 fs-6 fw-normal lh-base">
+                          <a tal:attributes="href python:item_link; class string:$item_type_class $item_wf_state_class url; title item_type" tal:content="python:item_title">
+                            Item Title
+                          </a>
+                        </h2>
                       </div>
 
                       <metal:block metal:define-macro="document_byline">

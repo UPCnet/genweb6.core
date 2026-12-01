@@ -10,20 +10,25 @@
           tal:define="images context/@@images;
                       scale_func context/@@images;">
 
+    <!--! El nom de l'enllaç és l'acció («Amplia la imatge…»), no el títol del
+         contingut, que ja és el h1: la imatge va amb alt buit i sense title. -->
     <a tal:define="here_url context/@@plone_context_state/object_url;
                    large_image python: scale_func.scale('image', scale='large');"
        tal:attributes="href large_image/url"
        target="_blank">
 
-      <img tal:replace="structure python: images.tag('image', scale='large', css_class='figure-img img-fluid', loading='lazy')" />
+      <img tal:replace="structure python: images.tag('image', scale='large', css_class='figure-img img-fluid', loading='lazy', alt='', title=None)" />
 
-      <figcaption class="figure-caption"
-                  tal:condition="python: getattr(context, 'image_caption', None)"
-                  tal:content="python: context.image_caption">
-          Image caption
-      </figcaption>
+      <span class="visually-hidden"><tal:e i18n:translate="enlarge_image">Amplia la imatge</tal:e> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
     </a>
+
+    <!--! Fill directe del <figure> (abans era dins de l'enllaç). -->
+    <figcaption class="figure-caption"
+                tal:condition="python: getattr(context, 'image_caption', None)"
+                tal:content="python: context.image_caption">
+        Image caption
+    </figcaption>
 
   </figure>
 

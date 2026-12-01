@@ -186,6 +186,20 @@ def toLocalizedTime(self, time):
     return plone_view.toLocalizedTime(time)
 
 
+def toISODate(value):
+    """Fecha en ISO 8601 para el atributo ``datetime`` de ``<time>``.
+
+    Acepta un DateTime o un texto de fecha (``EffectiveDate()`` de un brain
+    devuelve ``'None'`` si no hay fecha). Devuelve '' si no hay fecha válida.
+    """
+    if not value or value == 'None':
+        return ''
+    try:
+        return DateTime(value).ISO8601()
+    except Exception:
+        return ''
+
+
 def remove_html_tags(text):
     """Remove html tags from a string"""
     if text:

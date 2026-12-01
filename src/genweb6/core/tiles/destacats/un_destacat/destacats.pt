@@ -12,26 +12,23 @@
 
       <div tal:define="heroTextPosition view/heroTextPosition">
 
+        <!--! Enllaç decoratiu (tota l'àrea clicable): el bo és el del títol -->
         <a tal:attributes="href item/url;
-                           target item/open_link_in_new_window;
-                           title item/title"
-           class="wrapper-img-link" aria-hidden="true">
-          <span class="visually-hidden" tal:content="item/title">Titol</span>
-        </a>
+                           target item/open_link_in_new_window;"
+           class="wrapper-img-link" aria-hidden="true" tabindex="-1"></a>
 
         <section
           tal:attributes="class string:hero-posicio-${heroTextPosition} gw-tile hero hero-color-negre content-highlighted">
 
           <img loading="lazy"
                tal:condition="item/image|nothing"
-               tal:attributes="src string:${item/url}/@@images/image;
-                               alt item/title" />
+               alt="" aria-hidden="true"
+               tal:attributes="src string:${item/url}/@@images/image;" />
 
           <article class='container'>
 
                 <a tal:attributes="href item/url; target item/open_link_in_new_window;" class="no-bullet">
-                  <h2 tal:content="item/title" class="event-title mb-0">Titol</h2>
-                </a>
+                  <h2 tal:content="item/title" class="event-title mb-0">Titol</h2><span class="visually-hidden" tal:condition="python:item['open_link_in_new_window'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
           </article>
 

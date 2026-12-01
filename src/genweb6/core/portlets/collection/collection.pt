@@ -57,7 +57,7 @@
 
                     <a class="portlet-show-more small text-decoration-none" tal:attributes="href view/collection_url">
 
-                        <span i18n:domain="genweb" i18n:translate="more_url">More</span>
+                        <span i18n:domain="genweb" i18n:translate="more_url">More</span><span class="visually-hidden" tal:condition="view/data/header|nothing"> <tal:t tal:content="view/data/header">Colleccio</tal:t></span>
 
                     </a>
 
@@ -89,14 +89,12 @@
 
                         <div class="content-img col-md-5">
 
-                            <a href="#"
-                               tal:attributes="href obj/getURL;
-                                               title obj/title">
+                            <!--! Enllaç de la imatge: decoratiu, el bo és el del títol -->
+                            <a href="#" tabindex="-1" aria-hidden="true"
+                               tal:condition="obj/image | nothing"
+                               tal:attributes="href itemUrl">
 
-                                <span class="visually-hidden" tal:content="obj/title">Title</span>
-
-                                <img tal:condition="obj/image | nothing"
-                                     loading="lazy" aria-hidden="true"
+                                <img loading="lazy" aria-hidden="true"
                                      tal:attributes="src string:${obj/getURL}/@@images/image/preview;
                                                      alt string:;"/>
 
@@ -142,7 +140,7 @@
 
                     <a class="portlet-show-more small text-decoration-none" tal:attributes="href view/collection_url">
 
-                        <span i18n:domain="genweb" i18n:translate="more_url">More</span>
+                        <span i18n:domain="genweb" i18n:translate="more_url">More</span><span class="visually-hidden" tal:condition="view/data/header|nothing"> <tal:t tal:content="view/data/header">Colleccio</tal:t></span>
 
                     </a>
 

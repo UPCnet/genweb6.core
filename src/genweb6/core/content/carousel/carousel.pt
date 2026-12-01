@@ -37,8 +37,39 @@
 
             <div class="carousel carousel-dark slide mb-2"
                  tal:attributes="id id_carousel;
-                                 data-bs-ride python:'carousel' if carousel_enable_auto_start else None;
-                                 data-bs-pause python:'false' if carousel_enable_auto_start else None">
+                                 data-bs-ride python:'carousel' if carousel_enable_auto_start else None;">
+
+                <!--! Controls abans dels indicadors: el botó d'aturar és el primer del Tab (2.2.2).
+                     carousel_pause.js n'alterna el nom, l'atura amb el focus a dins
+                     i no l'engega amb prefers-reduced-motion. -->
+                <div class="carousel-controls-overlay">
+                <button class="carousel-control-pause" type="button"
+                        tal:condition="carousel_enable_auto_start"
+                        i18n:attributes="data-label-pause carousel_stop_autoplay;
+                                         data-label-play carousel_start_autoplay"
+                        tal:attributes="data-bs-target string:#${id_carousel};">
+
+                    <i class="bi bi-pause-fill text-dark" aria-hidden="true"></i>
+                    <span class="visually-hidden carousel-control-pause-label" i18n:translate="carousel_stop_autoplay">Stop automatic slide show</span>
+
+                </button>
+
+                <button class="carousel-control-prev" type="button" data-bs-slide="prev"
+                        tal:attributes="data-bs-target string:#${id_carousel};">
+
+                    <i class="bi bi-arrow-left-short text-black" aria-hidden="true"></i>
+                    <span class="visually-hidden" i18n:translate="carousel_previous">Previous</span>
+
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-slide="next"
+                        tal:attributes="data-bs-target string:#${id_carousel};">
+
+                    <i class="bi bi-arrow-right-short text-black" aria-hidden="true"></i>
+                    <span class="visually-hidden" i18n:translate="carousel_next">Next</span>
+
+                </button>
+                </div>
 
                 <div class="carousel-indicators">
                     <tal:item tal:repeat="content contents">
@@ -55,32 +86,6 @@
                                                 aria-label content/title"></button>
                     </tal:item>
                 </div>
-        <div class="carousel-controls-overlay">
-                <button class="carousel-control-pause" type="button"
-                        tal:condition="carousel_enable_auto_start"
-                        tal:attributes="data-bs-target string:#${id_carousel};">
-
-                    <i class="bi bi-pause-fill text-dark"></i>
-                    <span class="visually-hidden" i18n:translate="carousel_stop_autoplay">Stop automatic slide show</span>
-
-                </button>
-
-                <button class="carousel-control-prev" type="button" data-bs-slide="prev"
-                        tal:attributes="data-bs-target string:#${id_carousel};">
-
-                    <i class="bi bi-arrow-left-short text-black"></i>
-                    <span class="visually-hidden" i18n:translate="carousel_previous">Previous</span>
-
-                </button>
-
-                <button class="carousel-control-next" type="button" data-bs-slide="next"
-                        tal:attributes="data-bs-target string:#${id_carousel};">
-
-                    <i class="bi bi-arrow-right-short text-black"></i>
-                    <span class="visually-hidden" i18n:translate="carousel_next">Next</span>
-
-                </button>
-            </div>
                 <div class="carousel-inner">
 
                     <tal:item tal:repeat="content contents">
@@ -104,8 +109,7 @@
                                      tal:condition="not:context/carousel_enable_auto_proportions"
                                      tal:attributes="src content/image;
                                                      title content/title;
-                                                     alt content/title;">
-                            </a>
+                                                     alt content/title;"><span class="visually-hidden" tal:condition="python:content.get('is_link') and content.get('open_link_in_new_window', False)"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
                             <div class="carousel-caption"
                                  tal:condition="python:context.carousel_show_title or context.carousel_show_description">
@@ -113,15 +117,13 @@
                                    tal:condition="context/carousel_show_description"
                                    tal:content="structure content/description">Text</p>
 
-                                <a class="title d-block text-decoration-none"
-                                   tal:condition="context/carousel_show_title"
-                                   tal:attributes="href content/url;
-                                                   title content/title;
-                                                   target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';">
-                                    <span class="visually-hidden" tal:content="content/title">Title</span>
-                                    <h5 class="text-truncate mb-0" aria-hidden="true"
-                                        tal:content="content/title">Title</h5>
-                                </a>
+                                <!--! Titular real (h2 sota el h1 de la pàgina); la classe h5 en manté l'aspecte. -->
+                                <h2 class="title h5 mb-0"
+                                    tal:condition="context/carousel_show_title">
+                                    <a class="d-block text-truncate text-decoration-none"
+                                       tal:attributes="href content/url;
+                                                       target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';"><tal:t tal:content="content/title">Title</tal:t><span class="visually-hidden" tal:condition="python:content.get('open_link_in_new_window', False)"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
+                                </h2>
                             </div>
 
                         </div>
@@ -139,45 +141,59 @@
 
                 <div class="carousel slide"
                       tal:attributes="id id_carousel">
-                    <div class="carousel-inner" role="listbox">
+                    <div class="carousel-inner">
                         <tal:item tal:repeat="content contents">
                             <div tal:attributes="class python:'carousel-item active' if content['first'] else 'carousel-item'">
                                 <div class="w-100">
                                     <div class="card-img-top">
 
+                                        <!--! Mateix destí que el titular (P2): fora del Tab i dels lectors.
+                                             Si no es mostra el títol, aquest és l'únic enllaç. -->
                                         <a href="#" class="title d-block text-decoration-none"
+                                           tal:condition="context/carousel_show_title"
+                                           tabindex="-1" aria-hidden="true"
                                            tal:attributes="href content/url;
-                                                           title content/title;
+                                                           target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';">
+
+                                            <img class="d-block w-100" loading="lazy" alt=""
+                                                tal:condition="context/carousel_enable_auto_proportions"
+                                                tal:attributes="src content/image">
+
+                                            <img class="d-block w-100 disable-auto-proportions" loading="lazy" alt=""
+                                                tal:condition="not:context/carousel_enable_auto_proportions"
+                                                tal:attributes="src content/image">
+
+                                        </a>
+
+                                        <a href="#" class="title d-block text-decoration-none"
+                                           tal:condition="not:context/carousel_show_title"
+                                           tal:attributes="href content/url;
                                                            target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';">
 
                                             <span class="visually-hidden" tal:content="content/title">Title</span>
 
-                                            <img class="d-block w-100" loading="lazy" aria-hidden="true"
+                                            <img class="d-block w-100" loading="lazy" alt="" aria-hidden="true"
                                                 tal:condition="context/carousel_enable_auto_proportions"
-                                                tal:attributes="src content/image;
-                                                                alt string:;
-                                                                title content/title">
+                                                tal:attributes="src content/image">
 
-                                            <img class="d-block w-100 disable-auto-proportions" loading="lazy" aria-hidden="true"
+                                            <img class="d-block w-100 disable-auto-proportions" loading="lazy" alt="" aria-hidden="true"
                                                 tal:condition="not:context/carousel_enable_auto_proportions"
-                                                tal:attributes="src content/image;
-                                                                alt string:;
-                                                                title content/title">
+                                                tal:attributes="src content/image">
+
+                                            <span class="visually-hidden" tal:condition="python:content.get('open_link_in_new_window', False)"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
                                         </a>
 
                                     </div>
                                     <div class="card-body mt-2">
 
-                                        <a href="#" class="title d-block text-decoration-none"
-                                           tal:condition="context/carousel_show_title"
-                                           tal:attributes="href content/url;
-                                                           title content/title;
-                                                           target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';">
-
-                                            <span class="visually-hidden" tal:content="content/title">Title</span>
-                                            <h6 class="mb-0" aria-hidden="true" tal:content="content/title">Title</h6>
-                                        </a>
+                                        <!--! Titular real (h2 sota el h1 de la pàgina); la classe h6 en manté l'aspecte. -->
+                                        <h2 class="title h6 mb-0"
+                                            tal:condition="context/carousel_show_title">
+                                            <a href="#" class="d-block text-decoration-none"
+                                               tal:attributes="href content/url;
+                                                               target python:'_blank' if content.get('open_link_in_new_window', False) else '_self';"><tal:t tal:content="content/title">Title</tal:t><span class="visually-hidden" tal:condition="python:content.get('open_link_in_new_window', False)"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
+                                        </h2>
 
                                         <p tal:condition="context/carousel_show_description"
                                            class="description text-truncate-4 mb-1"
@@ -189,16 +205,16 @@
                         </tal:item>
                     </div>
 
-                    <a class="carousel-control-prev bg-transparent w-auto" type="button" data-bs-slide="prev"
+                    <button class="carousel-control-prev bg-transparent w-auto" type="button" data-bs-slide="prev"
                         tal:attributes="data-bs-target string:#${id_carousel};">
-                        <i class="bi bi-arrow-left-short"></i>
+                        <i class="bi bi-arrow-left-short" aria-hidden="true"></i>
                         <span class="visually-hidden" i18n:translate="carousel_previous">Previous</span>
-                    </a>
-                    <a class="carousel-control-next bg-transparent w-auto" type="button" data-bs-slide="next"
+                    </button>
+                    <button class="carousel-control-next bg-transparent w-auto" type="button" data-bs-slide="next"
                         tal:attributes="data-bs-target string:#${id_carousel};">
-                        <i class="bi bi-arrow-right-short"></i>
+                        <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
                         <span class="visually-hidden" i18n:translate="carousel_next">Next</span>
-                    </a>
+                    </button>
                 </div>
             </div>
             <tal:block metal:use-macro="context/@@macros-genweb-carousel/multiple_carousel_js"></tal:block>

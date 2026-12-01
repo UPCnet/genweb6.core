@@ -15,6 +15,7 @@ from zope.schema.vocabulary import SimpleVocabulary
 from genweb6.core import GenwebMessageFactory as _
 from genweb6.core.interfaces import INewsFolder
 from genweb6.core.utils import pref_lang
+from genweb6.core.utils import toISODate
 from genweb6.core.utils import toLocalizedTime
 
 import secrets
@@ -262,6 +263,8 @@ class Renderer(base.Renderer):
 
             result_dicts.append(dict(
                 date=date,
+                date_iso=(toISODate(result_obj.effective_date)
+                          or toISODate(result_obj.modification_date)),
                 description=self._summarize(result_description),
                 col=col,
                 image=result_image,

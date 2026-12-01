@@ -253,6 +253,9 @@ class Destacats(Tile):
                     'firstmonth': PLMF(ts.month_msgid(obj.start.month)),
                     'abbrfirstmonth': PLMF(ts.month_msgid(obj.start.month)),
                     'lastday': obj.end.day,
+                    # Per a l'atribut datetime de <time> (macros.pt).
+                    'firstdate_iso': obj.start.strftime('%Y-%m-%d'),
+                    'lastdate_iso': obj.end.strftime('%Y-%m-%d'),
                     'lastmonth': PLMF(ts.month_msgid(obj.end.month)),
                     'abbrlastmonth': PLMF(ts.month_msgid(obj.end.month)),
                     'connector': ' to ' if pref_lang() == 'en' else ' a ',

@@ -10,11 +10,21 @@
 
     <br>
 
-    <tal:block i18n:domain="genweb">
+    <!--! Nivell del titular segons on es pinta: h2 just sota el h1 de la pàgina
+         (sense CAS) o h3 dins de la secció «Entra només en aquest lloc» (amb
+         CAS, que ja és un h2). Qui crida la macro pot definir forgot_h3. -->
+    <tal:block i18n:domain="genweb"
+               tal:define="forgot_h3 forgot_h3|nothing">
 
-      <h5 class="l" i18n:translate="genweb-si_heu_oblidat_la_contrasenya_question">
+      <h2 class="h5 l" tal:condition="not:forgot_h3"
+          i18n:translate="genweb-si_heu_oblidat_la_contrasenya_question">
         Have you forgotten your password?
-      </h5>
+      </h2>
+
+      <h3 class="h5 l" tal:condition="forgot_h3"
+          i18n:translate="genweb-si_heu_oblidat_la_contrasenya_question">
+        Have you forgotten your password?
+      </h3>
 
       <p class="s margin0">
 
@@ -22,10 +32,10 @@
           If you have forgotten your password,
         </span>
 
-        <a target="_blank" tal:attributes="href context/@@genweb.login.utils/change_password_url"
+        <a target="_blank" tal:attributes="href context/@@genweb.login.utils/change_password_url"><tal:t
            i18n:translate="genweb-per_recuperarla">
           click here to retrieve it
-        </a>
+        </tal:t><span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
       </p>
 
@@ -47,7 +57,9 @@
 
       </div>
 
-      <div class="accordion" id="accordionLogin">
+      <!--! Només amb CAS activat: abans es pintava sempre, i sense CAS el
+           formulari sortia dues vegades i l'id accordionLogin es repetia. -->
+      <div class="accordion" id="accordionLogin" tal:condition="cas/enabled">
 
         <div class="accordion-item">
 
@@ -84,7 +96,8 @@
 
             <div class="accordion-body">
 
-              <tal:block metal:use-macro="context/@@macros-genweb-login/login_site"></tal:block>
+              <tal:block tal:define="forgot_h3 python:True"
+                         metal:use-macro="context/@@macros-genweb-login/login_site"></tal:block>
 
             </div>
 

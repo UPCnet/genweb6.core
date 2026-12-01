@@ -1,4 +1,6 @@
-<div id="footer-links"
+<nav id="footer-links"
+     i18n:domain="genweb"
+     i18n:attributes="aria-label footer_nav_label"
      tal:define="custom view/getLinksPersonalized">
 
   <div class="navbar-nav-footer custom" tal:condition="custom">
@@ -36,8 +38,7 @@
 
             <a tal:condition="link/external" target="_blank"
               class="nav-link"
-              tal:attributes="href link/link"
-              tal:content="link/title"></a>
+              tal:attributes="href link/link"><tal:t tal:content="link/title" /><span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
             <a tal:condition="not:link/external"
               class="nav-link"
@@ -54,4 +55,4 @@
 
   </tal:block>
 
-</div>
+</nav>

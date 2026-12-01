@@ -24,6 +24,8 @@
                         tal:attributes="src logos/logo;
                                         alt string:;">
 
+                    <span class="visually-hidden" tal:condition="python:logos['logo_target'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
+
                 </a>
 
                 <tal:condition condition="not:logos/logo_url">
@@ -50,6 +52,8 @@
                         tal:attributes="src logos/secondary_logo;
                                         alt string:;">
 
+                    <span class="visually-hidden" tal:condition="python:logos['secondary_logo_target'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
+
                 </a>
 
                 <tal:condition condition="not:logos/secondary_logo_url">
@@ -63,7 +67,9 @@
             </div>
         </div>
 
-        <nav id="portal-navbar" role="navigation" class="global-navigation ms-auto">
+        <nav id="portal-navbar" class="global-navigation ms-auto"
+             i18n:domain="genweb"
+             i18n:attributes="aria-label nav_main_label">
 
             <ul class="navbar-nav mb-2 mb-lg-0 align-items-center" id="portal-globalnav">
                 <li class="home nav-item">
@@ -99,14 +105,13 @@
 
                     <li class="has_subtree nav-item nav-lang">
 
-                        <a href="#" class="nav-link" aria-haspopup="true" aria-expanded="false"
-                           i18n:domain="plone"
-                           i18n:attributes="title label_languages;">
+                        <button type="button" class="nav-link" aria-expanded="false"
+                                i18n:domain="plone">
 
                             <span class="visually-hidden" i18n:translate="label_languages">Idiomes</span>
 
                             <i class="bi bi-globe" aria-hidden="true"></i>
-                        </a>
+                        </button>
 
                         <ul class="has_subtree dropdown" tal:define="langs languages/others">
                             <li tal:repeat="lang langs" class="nav-item">
@@ -130,13 +135,15 @@
 
         <div id="portal-navbar-mobile" class="d-none ms-auto" role="navigation">
 
-            <nav class="navbar navbar-dark">
+            <nav class="navbar navbar-dark"
+                 i18n:domain="genweb"
+                 i18n:attributes="aria-label nav_main_mobile_label">
 
                 <div class="container-fluid">
 
                     <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
                             i18n:domain="genweb"
-                            i18n:attributes="aria-label btn_close"
+                            i18n:attributes="aria-label btn_open_menu"
                             data-bs-target="#gwMobileNavbar" aria-controls="gwMobileNavbar">
 
                     <span class="navbar-toggler-icon"></span>
@@ -148,7 +155,7 @@
 
                         <div class="offcanvas-header">
 
-                            <p class="h5" i18n:translate="">Menú</p>
+                            <p class="h5" i18n:domain="genweb" i18n:translate="label_menu">Menú</p>
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
                                     i18n:domain="genweb"
                                     i18n:attributes="aria-label btn_close"></button>
@@ -157,7 +164,7 @@
 
                         <div class="offcanvas-body">
 
-                            <div class="d-flex mt-3 mb-2" role="search">
+                            <div class="d-flex mt-3 mb-2">
 
                                 <div id="portal-searchbox-mobile" class="nav-item" i18n:domain="plone">
 
@@ -181,7 +188,7 @@
 
                                 <tal:block tal:condition="has_globalnav">
 
-                                    <li class="ps-3"><hr class="mt-1 mb-1"></li>
+                                    <li class="ps-3" aria-hidden="true"><hr class="mt-1 mb-1"></li>
 
                                     <navtree tal:replace="structure render_globalnav_mobile" />
 
@@ -192,7 +199,7 @@
 
                                     <tal:block tal:condition="user_actions">
 
-                                        <li class="ps-3"><hr class="mt-1 mb-1"></li>
+                                        <li class="ps-3" aria-hidden="true"><hr class="mt-1 mb-1"></li>
 
                                         <li class="nav-item" tal:repeat="action user_actions">
 
@@ -218,7 +225,7 @@
 
                                     <tal:block tal:condition="langs">
 
-                                        <li class="ps-3"><hr class="mt-1 mb-1"></li>
+                                        <li class="ps-3" aria-hidden="true"><hr class="mt-1 mb-1"></li>
 
                                         <li tal:repeat="lang langs" class="nav-item">
 

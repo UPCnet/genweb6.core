@@ -21,9 +21,8 @@
                    class="btn-banner btn-banner-large btn-banner-stretch" tal:define="tamany string:preview">
                     <tal:block metal:use-macro="context/@@macros-tiles/n-destacats"></tal:block>
                   <div>
-                    <h2 tal:content="item/title">Àgormació Permanent</h2>
-                    <p tal:content="structure item/description" class="hotnews-description text-truncate-3">Sala de premsa</p></div>
-                </a>
+                    <h3 tal:content="item/title">Àgormació Permanent</h3>
+                    <p tal:content="structure item/description" class="hotnews-description text-truncate-3">Sala de premsa</p></div><span class="visually-hidden" tal:condition="python:item['open_link_in_new_window'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
               </div>
             </div>
           </div>

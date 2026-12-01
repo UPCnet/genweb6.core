@@ -10,7 +10,8 @@
             <ul class="level-1 list-unstyled">
                 <tal:block tal:repeat="item view/items">
                     <li class="mb-2" tal:condition="item/isVisible">
-                        <h3 class="mb-0">
+                        <!--! h2 (amb aspecte de h3): és el primer nivell sota el h1 de la pàgina. -->
+                        <h2 class="h3 mb-0">
                             <a class="text-decoration-none"
                                tal:condition="not:item/isLink"
                                tal:attributes="href item/getPath" tal:content="item/getTitle">Item Title</a>
@@ -29,7 +30,7 @@
                                    tal:condition="python:not gwutils.link_redirect_blank(item.brain)"
                                    tal:attributes="href item/getPath" tal:content="item/getTitle">Item Title</a>
                             </tal:block>
-                        </h3>
+                        </h2>
                         <ul class='list-index level-2' tal:condition="item/isFolder" >
                             <tal:block tal:repeat="item2 item/getChildren">
                                 <li tal:condition="item2/isVisible">

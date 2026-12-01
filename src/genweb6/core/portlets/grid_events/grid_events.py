@@ -115,6 +115,9 @@ class Renderer(base.Renderer):
                         'firstday': int(startDay.strftime('%d')),
                         'firstmonth': PLMF(ts.month_msgid(int(startDay.strftime('%m')))),
                         'lastday': int(endDay.strftime('%d')),
+                        # Per a l'atribut datetime de <time> (macros.pt).
+                        'firstdate_iso': startDay.strftime('%Y-%m-%d'),
+                        'lastdate_iso': endDay.strftime('%Y-%m-%d'),
                         'lastmonth': PLMF(ts.month_msgid(int(endDay.strftime('%m')))),
                         'title': event.Title
                         }

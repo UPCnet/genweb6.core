@@ -71,6 +71,9 @@ class GridEventsView(FolderView):
                     'abbrfirstmonth': PLMF(ts.month_msgid(start.month)),
                     'firstyear': start.year,
                     'lastday': end.day,
+                    # Per a l'atribut datetime de <time> (macros.pt).
+                    'firstdate_iso': start.strftime('%Y-%m-%d'),
+                    'lastdate_iso': end.strftime('%Y-%m-%d'),
                     'lastmonth': PLMF(ts.month_msgid(end.month)),
                     'abbrlastmonth': PLMF(ts.month_msgid(end.month)),
                     'lastyear': end.year,
@@ -139,6 +142,9 @@ class GridEventsView(FolderView):
                     'abbrfirstmonth': PLMF(ts.month_msgid(start.month)),
                     'firstyear': start.year,
                     'lastday': end.day,
+                    # Per a l'atribut datetime de <time> (macros.pt).
+                    'firstdate_iso': start.strftime('%Y-%m-%d'),
+                    'lastdate_iso': end.strftime('%Y-%m-%d'),
                     'lastmonth': PLMF(ts.month_msgid(end.month)),
                     'abbrlastmonth': PLMF(ts.month_msgid(end.month)),
                     'lastyear': end.year,

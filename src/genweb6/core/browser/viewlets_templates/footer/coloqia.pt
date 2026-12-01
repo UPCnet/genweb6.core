@@ -16,8 +16,7 @@
             <img alt="Coloq.ia"
                  width="80"
                  height="80"
-                 tal:attributes="src string:${view/root_url}/++theme++genweb6.theme/img/coloqia.png" />
-        </a>
+                 tal:attributes="src string:${view/root_url}/++theme++genweb6.theme/img/coloqia.png" /><span class="visually-hidden"> (<tal:nw i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
     </div>
 
 </tal:block>

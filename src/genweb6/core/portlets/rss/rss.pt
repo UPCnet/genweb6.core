@@ -28,7 +28,8 @@
                     <img loading="lazy" aria-hidden="true"
                          tal:attributes="src item/image;
                                          alt string:;" />
-                </a>
+
+                    <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
             </div>
 
@@ -40,6 +41,8 @@
                class="title d-block text-decoration-none mb-1">
 
               <span tal:replace="item/title">Title</span>
+
+              <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
             </a>
 
@@ -83,6 +86,8 @@
           <span tal:condition="not:view/data/more_text"
                 i18n:translate="seemore">More news</span>
 
+          <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
+
         </a>
 
         <tal:block tal:condition="not:view/data/more_url">
@@ -96,6 +101,8 @@
 
             <span tal:condition="not:view/data/more_text"
                   i18n:translate="seemore">More news</span>
+
+            <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
           </a>
 

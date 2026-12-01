@@ -7,15 +7,17 @@
                            item_obj python:contingut.getObject();
                            item_has_image python:hasattr(item_obj, 'image');">
 
-      <div class="tileImageContainer" tal:condition="item_has_image">
-        <a tal:attributes="href item_url">
-          <img tal:define="scales item_obj/@@images;
-                           scale python:scales.scale('image', 'thumb')"
-              tal:replace="structure python:scale and scale.tag(css_class='tileImage', loading='lazy') or None" />
+      <!--! Miniatura decorativa: l'enllaç repeteix el del títol, així que queda fora del focus i del lector. -->
+      <div class="tileImageContainer" tal:condition="item_has_image"
+           tal:define="scales item_obj/@@images;
+                       scale python:scales.scale('image', 'thumb')">
+        <a tal:condition="scale" tal:attributes="href item_url" tabindex="-1" aria-hidden="true">
+          <img tal:replace="structure python:scale.tag(css_class='tileImage', loading='lazy', alt='', title=None, **{'aria-hidden': 'true'})" />
         </a>
       </div>
 
-      <h2 class="tileHeadline">
+      <!--! h3: el h2 ocult «Resultats de la cerca» és a la vista principal. -->
+      <h3 class="tileHeadline">
         <a class="summary url"
            tal:condition="python:item_type != 'Link'"
            tal:attributes="href python: item_url+'/view' if item_type in use_view_action else item_url;"
@@ -39,7 +41,7 @@
             Title
           </a>
         </tal:block>
-      </h2>
+      </h3>
       <span class="documentByLine" tal:condition="contingut/Description" tal:content="contingut/Description">
         Description
       </span>

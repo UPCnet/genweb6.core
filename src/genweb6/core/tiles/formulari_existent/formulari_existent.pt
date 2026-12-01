@@ -7,6 +7,7 @@
   <tal:block condition="nocall:view/content_context">
   <tal:block condition="nocall:view/item_macros">
   <body tal:define="context nocall:view/content_context;
+                    core_macro nocall:view/item_macros/content-core|nothing;
                     item_macro nocall:view/item_macros/content-core|nocall:view/item_macros/main|nothing;
                     data view/data;">
 
@@ -24,9 +25,17 @@
                        checkPermission nocall: context/portal_membership/checkPermission;
                        site_properties context/portal_properties/site_properties;
                        fix python:request.set('ACTUAL_URL', context.absolute_url())">
+          <!--! La macro main de l'EasyForm pinta un h1 (ja n'hi ha un a la pàgina): títol en h2 -->
+          <tal:form tal:condition="python:core_macro is None and getattr(view, 'contents', None) is not None">
+            <h2 class="documentFirstHeading" tal:content="view/label">Title</h2>
+            <div tal:attributes="class view/css_class|nothing"
+                 tal:content="structure view/contents"></div>
+          </tal:form>
+          <tal:macro tal:condition="python:core_macro is not None or getattr(view, 'contents', None) is None">
           <div metal:use-macro="item_macro">
               content
           </div>
+          </tal:macro>
       </div>
       </tal:block>
       <tal:block tal:condition="not:item_macro">

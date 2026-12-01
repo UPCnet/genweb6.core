@@ -185,33 +185,46 @@
                tal:condition="usedSubjects">
 
             <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
+               data-bs-auto-close="outside"
                href="#" role="button" aria-expanded="false"
                i18n:domain="plone"
                i18n:translate="">Subjects</a>
 
-            <select class="dropdown-menu dropdown-menu-md-end ps-2 form-select form-select-subjects"
-                    name="Subject:list" id="Subject"
-                    size="7" multiple="multiple">
+            <!--! A11y (3.2.2): ja no es cerca en cada canvi de la selecció; es cerca amb el botó «Aplica» -->
+            <div class="dropdown-menu dropdown-menu-md-end p-2">
 
-              <option value="#" tal:repeat="subject usedSubjects"
-                      tal:content="subject"
-                      tal:attributes="value subject"
-                      i18n:domain="plone-metadata"
-                      i18n:translate="">
-                keyword
-              </option>
+              <label for="Subject" class="visually-hidden"
+                     i18n:domain="plone"
+                     i18n:translate="">Subjects</label>
 
-            </select>
+              <select class="form-select form-select-subjects"
+                      name="Subject:list" id="Subject"
+                      size="7" multiple="multiple">
 
-            <script type="text/javascript">
+                <option value="#" tal:repeat="subject usedSubjects"
+                        tal:content="subject"
+                        tal:attributes="value subject"
+                        i18n:domain="plone-metadata"
+                        i18n:translate="">
+                  keyword
+                </option>
 
-              $(document).ready(function() {
-                $('.form-select-subjects').on('change', function() {
-                  $('input.searchPage').trigger('click');
+              </select>
+
+              <!--! A11y (2.1.1): el desplegable de Bootstrap captura les fletxes; les deixem al select -->
+              <script type="text/javascript">
+                document.getElementById('Subject').addEventListener('keydown', function (event) {
+                  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                    event.stopPropagation();
+                  }
                 });
-              });
+              </script>
 
-            </script>
+              <button type="submit" class="btn btn-primary btn-sm mt-2"
+                      i18n:domain="genweb"
+                      i18n:translate="label_apply_subjects">Aplica</button>
+
+            </div>
 
           </div>
 
@@ -331,13 +344,15 @@
 
                       </div>
 
+                      <!--! A11y: la miniatura duplica l'enllaç del títol; fora del focus i dels lectors -->
                       <a href="${python:(item_url + '/view') if item_type in use_view_action else item_url}"
                           class="state-${item/review_state}"
+                          aria-hidden="true" tabindex="-1"
                           tal:define="item_url item/getURL;
-                                    item_type item/PortalType">
+                                    item_type item/PortalType"
+                          tal:condition="python: show_images and hasIcon">
                           <img class="thumb-icon"
-                            tal:condition="python: show_images and hasIcon"
-                            tal:replace="structure python: image_scale.tag(item, 'image', scale=search_image_scale, css_class='thumb-icon', loading='lazy')">
+                            tal:replace="structure python: image_scale.tag(item, 'image', scale=search_image_scale, css_class='thumb-icon', loading='lazy', alt='', title=None)">
                       </a>
 
                     </li>

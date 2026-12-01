@@ -1,9 +1,11 @@
 <tal:block i18n:domain="genweb"
            tal:define="isNewImportant view/isNewImportant">
 
-  <div class="alert alert-info alert-dismissible fade show" role="alert">
+  <!--! Sense role="alert": és un avís estàtic que surt en carregar la pàgina,
+       no un missatge nou que s'hagi d'anunciar. -->
+  <div class="alert alert-info alert-dismissible fade show">
 
-    <i class="bi bi-info-circle-fill"></i>
+    <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
 
     <tal:block tal:condition="not:isNewImportant">
       <strong class="me-1" i18n:translate="">INFORMACIÓ:</strong>

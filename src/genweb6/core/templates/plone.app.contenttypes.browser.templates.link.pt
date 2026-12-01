@@ -28,8 +28,8 @@
 
     <div class="h5 mb-2">
       <a tal:condition="externalLink" target="_blank"
-         tal:attributes="href python:view.absolute_target_url()"
-         tal:content="python:display_link['title']">remote url</a>
+         tal:attributes="href python:view.absolute_target_url()"><tal:t
+         tal:content="python:display_link['title']">remote url</tal:t><span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
       <a tal:condition="not:externalLink" target="_self"
          tal:attributes="href python:view.absolute_target_url()"

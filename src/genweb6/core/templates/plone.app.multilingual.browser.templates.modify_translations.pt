@@ -33,11 +33,23 @@
                id="translations-overview"
                summary="Translations overview"
         >
+          <!--! A11y: capçaleres de columna i de fila (1.3.1) -->
+          <!--! Capçaleres per als lectors de pantalla; visualment la taula queda com abans. -->
+          <thead class="visually-hidden" i18n:domain="genweb">
+            <tr>
+              <th scope="col" class="text-center" i18n:translate="th_translation_language">Idioma</th>
+              <th scope="col" i18n:translate="th_translation">Traducció</th>
+              <th scope="col" class="text-center" i18n:translate="th_translation_link">Vinculació</th>
+              <th scope="col" class="text-center" i18n:translate="th_translation_actions">Accions</th>
+            </tr>
+          </thead>
+          <tbody>
           <tal:langs repeat="lang view/available_languages">
             <tr tal:define="
                   translation python:view.get_translation(lang);
                 ">
-              <td class="align-middle text-center"
+              <th class="align-middle text-center fw-normal"
+                  scope="row"
                   tal:define="
                     activeLanguage context/Language|nothing;
                   "
@@ -47,12 +59,12 @@
                         class python:lang == activeLanguage and 'activeLanguage font-weight-bold' or None;
                       "
                 ></span>
-              </td>
+              </th>
               <td>
                 <tal:hastranslation condition="python:translation">
-                  <h3 class="translationTitle"
+                  <h2 class="h3 fw-medium translationTitle"
                       tal:content="translation/Title"
-                  >Title</h3>
+                  >Title</h2>
                   <a class="translationURL"
                      href="#"
                      tal:attributes="
@@ -63,9 +75,9 @@
                   </a>
                 </tal:hastranslation>
                 <tal:notranslation condition="python:not translation">
-                  <h3 class="translationTitle discreet"
+                  <h2 class="h3 fw-medium translationTitle discreet"
                       i18n:translate=""
-                  >Translation missing</h3>
+                  >Translation missing</h2>
                 </tal:notranslation>
               </td>
               <td class="align-middle text-center">
@@ -161,6 +173,7 @@
               </td>
             </tr>
           </tal:langs>
+          </tbody>
         </table>
 
       </div>

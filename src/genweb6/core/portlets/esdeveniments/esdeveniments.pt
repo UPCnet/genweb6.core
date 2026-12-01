@@ -12,7 +12,8 @@
 
             <li tal:attributes="class string:list-group-item border-0 ps-0 ${event/class_li}">
 
-                <div class="cal_date card me-3 flex-shrink-0 text-center"
+                <!--! Data visual: el lector ja llegeix la data del <time> -->
+                <div class="cal_date card me-3 flex-shrink-0 text-center" aria-hidden="true"
                      tal:define="startf python:view.date_speller(event['start']);">
 
                     <div class="cal_month card-header p-2"
@@ -20,8 +21,8 @@
 
                     <div class="card-body d-flex flex-column p-2">
 
-                        <h3 class="cal_day card-title fs-1 m-0"
-                            tal:content="string:${startf/day}">15</h3>
+                        <span class="cal_day card-title h3 fs-1 m-0 d-block"
+                              tal:content="string:${startf/day}">15</span>
 
                         <span class="cal_wkday card-text"
                               tal:content="python:startf['wkday_name']">Tue</span>
@@ -32,12 +33,13 @@
 
                 <div class="cal_info clearfix">
 
-                    <a href="#" class="title d-block text-decoration-none text-truncate-2"
-                       tal:attributes="href event/url;
-                                       title event/title">
+                    <h3 class="h6 m-0 lh-base">
+                        <a href="#" class="title d-block text-decoration-none text-truncate-2"
+                           tal:attributes="href event/url">
 
-                        <span tal:replace="event/title">Title</span>
-                    </a>
+                            <span tal:replace="event/title">Title</span>
+                        </a>
+                    </h3>
 
                     <p tal:condition="event/description" class="description mb-1 text-truncate-2"
                        tal:content="event/description">Description summary</p>

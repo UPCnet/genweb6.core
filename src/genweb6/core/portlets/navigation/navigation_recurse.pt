@@ -46,8 +46,7 @@
             <img tal:condition="python:has_thumb and thumb_scale"
                  tal:replace="structure python:image_scale.tag(item, 'image', scale=thumb_scale, css_class='float-end thumb-'+thumb_scale, loading='lazy')">
 
-            <span tal:replace="node/Title">Selected Item Title</span>
-        </a>
+            <span tal:replace="node/Title">Selected Item Title</span><span class="visually-hidden" tal:condition="item_finestranova"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
         <tal:children condition="children">
             <ul tal:attributes="class string:navTree navTreeLevel${level}"
                 tal:condition="python: children and show_children and bottomLevel and level < bottomLevel or bottomLevel == 0">

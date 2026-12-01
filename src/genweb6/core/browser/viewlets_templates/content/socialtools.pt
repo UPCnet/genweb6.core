@@ -2,33 +2,48 @@
      i18n:domain="genweb"
      tal:define="socials view/data">
 
-  <p class="fs-s mb-0">
+  <!--! Visible; per als lectors de pantalla el nom el porta el grup de sota. -->
+  <p class="fs-s mb-0" aria-hidden="true">
     <tal:block i18n:translate="">Comparteix</tal:block>:
   </p>
 
-  <tal:social tal:repeat="social socials">
+  <div role="group"
+       i18n:attributes="aria-label Comparteix">
 
-    <a target="_blank"
-       tal:condition="not:social/action"
-       tal:attributes="href social/url;
-                       title social/title">
+    <tal:social tal:repeat="social socials">
 
-      <i tal:attributes="class social/icon"></i>
+      <a target="_blank"
+         tal:condition="not:social/action"
+         tal:attributes="href social/url;
+                         title social/title">
 
-    </a>
+        <i tal:attributes="class social/icon" aria-hidden="true"></i>
 
-    <a href="#" data-bs-toggle="tooltip"
-       tal:condition="social/action"
-       tal:attributes="id social/id;
-                       data-url social/url|nothing;
-                       aria-label social/tooltip|nothing;
-                       data-bs-title social/tooltip|nothing;
-                       data-bs-original-title social/title;">
+        <span class="visually-hidden"
+              i18n:translate="share_on_network">Comparteix a <tal:n i18n:name="network" tal:replace="social/title" /></span>
 
-      <i tal:attributes="class social/icon"></i>
+        <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
-    </a>
+      </a>
 
-  </tal:social>
+      <!--! Acció, no enllaç: copia l'adreça (copy_universal_link.js). El tooltip
+           «Copiat!» és visual; la confirmació s'anuncia a la regió role=status. -->
+      <button type="button" class="social-action" data-bs-toggle="tooltip"
+              tal:condition="social/action"
+              tal:attributes="id social/id;
+                              data-url social/url|nothing;
+                              data-bs-title social/tooltip|nothing;">
+
+        <i tal:attributes="class social/icon" aria-hidden="true"></i>
+
+        <span class="visually-hidden" tal:content="social/title">Copiar enllaç</span>
+
+      </button>
+
+    </tal:social>
+
+  </div>
+
+  <span class="visually-hidden social-tags-status" role="status"></span>
 
 </div>

@@ -97,7 +97,9 @@
 
                   <span class="add-on">col-md-</span>
 
-                  <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                  <!--! Label ocult: l'input només tenia placeholder; inclou fila i columna perquè «Columna N» es repeteix. -->
+                  <label class="visually-hidden" for="colwidth-HomePortletManager3" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">1</tal:n> de la fila <tal:n i18n:name="row">2</tal:n></label>
+                  <input class="editable" id="colwidth-HomePortletManager3" type="text" placeholder="0" style="width: 30px;"
                          tal:attributes="data-context-id context/id;
                                          data-context-url context/absolute_url;
                                          data-manager manager_name;
@@ -121,7 +123,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager4" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">2</tal:n> de la fila <tal:n i18n:name="row">2</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager4" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;
@@ -145,7 +148,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager5" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">3</tal:n> de la fila <tal:n i18n:name="row">2</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager5" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;
@@ -169,7 +173,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager6" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">4</tal:n> de la fila <tal:n i18n:name="row">2</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager6" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;
@@ -197,7 +202,8 @@
 
                   <span class="add-on">col-md-</span>
 
-                  <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                  <label class="visually-hidden" for="colwidth-HomePortletManager7" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">1</tal:n> de la fila <tal:n i18n:name="row">3</tal:n></label>
+                  <input class="editable" id="colwidth-HomePortletManager7" type="text" placeholder="0" style="width: 30px;"
                          tal:attributes="data-context-id context/id;
                                          data-context-url context/absolute_url;
                                          data-manager manager_name;
@@ -221,7 +227,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager8" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">2</tal:n> de la fila <tal:n i18n:name="row">3</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager8" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;
@@ -245,7 +252,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager9" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">3</tal:n> de la fila <tal:n i18n:name="row">3</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager9" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;
@@ -269,7 +277,8 @@
 
                 <span class="add-on">col-md-</span>
 
-                <input class="editable" type="text" placeholder="0" style="width: 30px;"
+                <label class="visually-hidden" for="colwidth-HomePortletManager10" i18n:translate="label_column_width">Amplada de la columna <tal:n i18n:name="column">4</tal:n> de la fila <tal:n i18n:name="row">3</tal:n></label>
+                <input class="editable" id="colwidth-HomePortletManager10" type="text" placeholder="0" style="width: 30px;"
                        tal:attributes="data-context-id context/id;
                                        data-context-url context/absolute_url;
                                        data-manager manager_name;

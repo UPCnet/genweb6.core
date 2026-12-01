@@ -30,13 +30,12 @@
               <picture tal:condition="bigNew/image|nothing">
                 <source tal:attributes="srcset string:${bigNew/url}/@@images/image/preview" />
                 <img class="card-img-top" loading="lazy"
-                     tal:attributes="data-src string:${bigNew/url}/@@images/image/large; alt bigNew/althome|nothing;">
+                     tal:attributes="data-src string:${bigNew/url}/@@images/image/large; alt string:;" aria-hidden="true">
               </picture>
               <div class="card-body">
                 <a tal:attributes="href bigNew/url; target bigNew/open_link_in_new_window;" class="stretched-link">
                   <h3 class="card-title" tal:content="bigNew/title">Títol de la notícia</h3>
-                  <p tal:content="structure bigNew/description">Escrit de la noticia</p>
-                </a>
+                  <p tal:content="structure bigNew/description">Escrit de la noticia</p><span class="visually-hidden" tal:condition="python:bigNew['open_link_in_new_window'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
               </div>
             </div>
           </div>
@@ -49,13 +48,12 @@
                 <picture tal:condition="item/image|nothing">
                     <source tal:attributes="srcset string:${item/url}/@@images/image/large" />
                     <img loading="lazy"
-                         tal:attributes="data-src string:${item/url}/@@images/image/preview; alt item/althome|nothing;" />
+                         tal:attributes="data-src string:${item/url}/@@images/image/preview; alt string:;" aria-hidden="true" />
                 </picture>
                 <div class="card-body">
                     <a tal:attributes="href item/url; target item/open_link_in_new_window;" class="stretched-link">
                         <h3 class="card-title" tal:content="item/title">Títol de la notícia</h3>
-                        <p tal:content="structure item/description" class="text-truncate-4">Escrit de la noticia</p>
-                    </a>
+                        <p tal:content="structure item/description" class="text-truncate-4">Escrit de la noticia</p><span class="visually-hidden" tal:condition="python:item['open_link_in_new_window'] == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                 </div>
             </div>
         </div>

@@ -21,6 +21,17 @@
 
   <div metal:fill-slot="main" tal:define="init_homepage view/getPortletContainer">
 
+    <!--! L'únic h1 de la home és el títol del hero (macros/hero.pt), que només
+         es pinta si hi ha html_title_<idioma>. Si no n'hi ha, h1 ocult amb el
+         títol del lloc perquè la pàgina no quedi sense h1. -->
+    <tal:h1 tal:define="genweb_utils context/@@genweb.utils;
+                        header_config genweb_utils/genwebHeaderConfig;
+                        hero_title python:getattr(header_config, 'html_title_' + genweb_utils.pref_lang(), '')"
+            tal:condition="not:hero_title">
+      <h1 class="visually-hidden"
+          tal:content="context/@@plone_portal_state/portal_title">Site title</h1>
+    </tal:h1>
+
     <div tal:define="view nocall:view;
                      have_portlets_slot1 python:view.have_portlets('genweb.portlets.HomePortletManager1', view);
                      have_portlets_slot2 python:view.have_portlets('genweb.portlets.HomePortletManager2', view);

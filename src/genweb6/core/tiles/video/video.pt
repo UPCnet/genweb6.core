@@ -16,11 +16,10 @@
                           obscur view/isFonsObscurConfigured;">
 
             <div class="container">
-                <section class="video-section hero-posicio-inferior-centre video-highlighted"
-                         style="outline-style: none;"
-                         tabindex="0">
+                <section class="video-section hero-posicio-inferior-centre video-highlighted">
 
-                    <video tal:condition="is_video" autoplay muted loop controls class='video_upc'>
+                    <!--! Sense autoplay: l'script de sota el reprodueix si no es demana moviment reduït -->
+                    <video tal:condition="is_video" muted loop controls playsinline data-autoplay="true" class='video_upc'>
                         <source tal:attributes="src video_url" type='video/mp4'></source>
                     </video>
                     <tal:block condition="is_embed_video"><!-- check js -->
@@ -36,8 +35,7 @@
                         <div class="titolvideowhite" tal:condition="view/data/title">
                             <tal:link tal:condition="link">
                                 <a tal:attributes="href link | nothing; target view/open_link_in;">
-                                    <h2 tal:content="view/data/title">Titol</h2>
-                                </a>
+                                    <h2 tal:content="view/data/title">Titol</h2><span class="visually-hidden" tal:condition="python:view.open_link_in() == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                             </tal:link>
                             <tal:nolink tal:condition="not: link">
                                 <h2 tal:content="view/data/title">Titol</h2>
@@ -48,8 +46,7 @@
                         <div class="titolvideoblack" tal:condition="view/data/title">
                             <tal:link tal:condition="link">
                                 <a tal:attributes="href link | nothing; target view/open_link_in;">
-                                    <h2 tal:content="view/data/title">Titol</h2>
-                                </a>
+                                    <h2 tal:content="view/data/title">Titol</h2><span class="visually-hidden" tal:condition="python:view.open_link_in() == '_blank'"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
                             </tal:link>
                             <tal:nolink tal:condition="not: link">
                                 <h2 tal:content="view/data/title">Titol</h2>
@@ -59,6 +56,18 @@
                 </section>
             </div>
             <script>var video = $('.video_upc');</script>
+            <script>
+              (function () {
+                if (!window.matchMedia) { return; }
+                if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) { return; }
+                document.querySelectorAll('video.video_upc[data-autoplay]').forEach(function (v) {
+                  if (v.paused) {
+                    var p = v.play();
+                    if (p) { p.catch(function () {}); }
+                  }
+                });
+              })();
+            </script>
         </body>
     </tal:block>
 </html>

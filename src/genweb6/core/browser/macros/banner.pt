@@ -43,7 +43,8 @@
                 <img tal:define="scale context/@@images"
                      tal:replace="structure python: scale.scale('image',
                                   scale='preview').tag(css_class='image-inline', alt='')" />
-            </a>
+
+                <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span></a>
 
             <a tal:condition="not:context/open_link_in_new_window"
                tal:attributes="title context/title;
@@ -67,6 +68,8 @@
                                    href context/remoteUrl">
 
                     <tal:content metal:use-macro="context/@@macros-genweb-banner/content_auto_banner"></tal:content>
+
+                    <span class="visually-hidden"> (<tal:nw i18n:domain="genweb" i18n:translate="obrir_link_finestra_nova">Obrir link a una finestra nova</tal:nw>)</span>
 
                 </a>
 

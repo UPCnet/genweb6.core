@@ -2356,3 +2356,113 @@ msgstr "Configuració de Coloq.ia"
 #: ../browser/viewlets_templates/footer/coloqia.pt
 msgid "Obre Coloq.ia en una pestanya nova"
 msgstr "Obre Coloq.ia en una pestanya nova"
+
+#. Default: "Obre el menú"
+#: ../browser/viewlets_templates/header/header.pt:141
+msgid "btn_open_menu"
+msgstr "Obre el menú"
+
+#. Default: "Menú"
+#: ../browser/viewlets_templates/header/header.pt:155
+msgid "label_menu"
+msgstr "Menú"
+
+#. Default: "Menú principal"
+#: ../browser/viewlets_templates/header/header.pt:66
+msgid "nav_main_label"
+msgstr "Menú principal"
+
+#. Default: "Menú principal (mòbil)"
+#: ../browser/viewlets_templates/header/header.pt:135
+msgid "nav_main_mobile_label"
+msgstr "Menú principal (mòbil)"
+
+#. Default: "Navegació del peu de pàgina"
+#: ../browser/viewlets_templates/footer/linksfooter.pt:3
+msgid "footer_nav_label"
+msgstr "Navegació del peu de pàgina"
+
+#. Default: "Comparteix a ${network}"
+#: ../browser/viewlets_templates/content/socialtools.pt:21
+msgid "share_on_network"
+msgstr "Comparteix a ${network}"
+
+#. Default: "Start automatic slide show"
+#: ../browser/macros/carousel/carousel.pt:110
+msgid "carousel_start_autoplay"
+msgstr "Iniciar la reproducció automàtica del carrusel"
+
+#. Default: "Amplia la imatge"
+#: ../browser/macros/leadimage.pt:20
+msgid "enlarge_image"
+msgstr "Amplia la imatge"
+
+#. Default: "Amplada de la columna ${column} de la fila ${row}"
+#: ../portlets/manage_portlets/templates/managehomeportlets.pt
+msgid "label_column_width"
+msgstr "Amplada de la columna ${column} de la fila ${row}"
+
+#. Default: "Dia anterior"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "prev_day_link"
+msgstr "Dia anterior"
+
+#. Default: "Dia següent"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "next_day_link"
+msgstr "Dia següent"
+
+#. Default: "Setmana anterior"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "prev_week_link"
+msgstr "Setmana anterior"
+
+#. Default: "Setmana següent"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "next_week_link"
+msgstr "Setmana següent"
+
+#. Default: "Mes anterior"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "prev_month_link"
+msgstr "Mes anterior"
+
+#. Default: "Mes següent"
+#: ../portlets/news_events_listing/news_events_listing.pt
+msgid "next_month_link"
+msgstr "Mes següent"
+
+#. Default: "Aplica"
+#: ../templates/Products.CMFPlone.browser.templates.search.pt
+msgid "label_apply_subjects"
+msgstr "Aplica"
+
+#. Default: "sobre ${title}"
+#: ../templates/plone.app.contenttypes.browser.templates.listing_summary.pt
+msgid "read_more_about"
+msgstr "sobre ${title}"
+
+#. Default: "Idioma de la traducció"
+#: ../templates/plone.app.multilingual.browser.templates.dexterity_edit.pt
+msgid "label_babel_language_selector"
+msgstr "Idioma de la traducció"
+
+#. Default: "Idioma"
+#: ../templates/plone.app.multilingual.browser.templates.modify_translations.pt
+msgid "th_translation_language"
+msgstr "Idioma"
+
+#. Default: "Traducció"
+#: ../templates/plone.app.multilingual.browser.templates.modify_translations.pt
+msgid "th_translation"
+msgstr "Traducció"
+
+#. Default: "Vinculació"
+#: ../templates/plone.app.multilingual.browser.templates.modify_translations.pt
+msgid "th_translation_link"
+msgstr "Vinculació"
+
+#. Default: "Accions"
+#: ../templates/plone.app.multilingual.browser.templates.modify_translations.pt
+msgid "th_translation_actions"
+msgstr "Accions"

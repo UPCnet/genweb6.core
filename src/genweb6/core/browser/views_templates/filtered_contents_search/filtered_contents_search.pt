@@ -27,22 +27,31 @@
         <div class="caixessearch">
           <div id="searchinputcontent">
             <div class="input-append">
-              <input class="searchInputPretty form-control" type="text" placeholder="Cerca"
+              <label class="visually-hidden" for="searchinputpretty"
+                     i18n:translate="search">Cerca</label>
+              <input id="searchinputpretty" class="searchInputPretty form-control" type="text" placeholder="Cerca"
                      i18n:attributes="placeholder search"  tal:attributes="data-name path" />
             </div>
           </div>
 
-          <h3 i18n:translate="label_tags">Tags</h3>
-          <div class="searchbytagcontainer" id="tags_list">
+          <h3 id="filter-tags-heading" i18n:translate="label_tags">Tags</h3>
+          <!--! Grup de checkboxes: el nom del grup és el h3 i cada checkbox té el seu label (id/for per índex). -->
+          <div class="searchbytagcontainer" id="tags_list"
+               role="group" aria-labelledby="filter-tags-heading">
             <p class="mb-2 d-flex gap-2" tal:repeat="tag view/getTags">
-              <input class="form-check-input" type="checkbox" name="tag" aria-labelledby="tags_list" tal:attributes="value tag;"  />
-              <label class="form-check-label" tal:content="tag"></label>
+              <input class="form-check-input" type="checkbox" name="tag"
+                     tal:attributes="value tag;
+                                     id string:filter-tag-${repeat/tag/index}" />
+              <label class="form-check-label" tal:content="tag"
+                     tal:attributes="for string:filter-tag-${repeat/tag/index}"></label>
             </p>
           </div>
         </div>
       </div>
 
       <div class="col-md-9">
+        <!--! Titular ocult perquè els resultats (h3) no quedin al mateix nivell que «Filtres». -->
+        <h2 class="visually-hidden" i18n:translate="heading_search_results">Search results</h2>
         <section id="tagslist" tal:define="site_properties context/portal_properties/site_properties;
                                            use_view_action site_properties/typesUseViewActionInListings|python:()">
           <article class="tileItem" tal:repeat="contingut continguts">
@@ -52,15 +61,16 @@
                                    item_obj python:contingut.getObject();
                                    item_has_image python:hasattr(item_obj, 'image');">
 
-              <div class="tileImageContainer" tal:condition="item_has_image">
-                <a tal:attributes="href item_url">
-                  <img tal:define="scales item_obj/@@images;
-                                   scale python:scales.scale('image', 'thumb')"
-                       tal:replace="structure python:scale and scale.tag(css_class='tileImage', loading='lazy') or None" />
+              <!--! Miniatura decorativa: l'enllaç repeteix el del títol, així que queda fora del focus i del lector. -->
+              <div class="tileImageContainer" tal:condition="item_has_image"
+                   tal:define="scales item_obj/@@images;
+                               scale python:scales.scale('image', 'thumb')">
+                <a tal:condition="scale" tal:attributes="href item_url" tabindex="-1" aria-hidden="true">
+                  <img tal:replace="structure python:scale.tag(css_class='tileImage', loading='lazy', alt='', title=None, **{'aria-hidden': 'true'})" />
                 </a>
               </div>
 
-              <h2 class="tileHeadline">
+              <h3 class="tileHeadline">
                 <a class="summary url"
                    tal:condition="python:item_type != 'Link'"
                    tal:attributes="href python: item_url+'/view' if item_type in use_view_action else item_url;"
@@ -84,7 +94,7 @@
                     Title
                   </a>
                 </tal:block>
-              </h2>
+              </h3>
               <span class="documentByLine" tal:condition="contingut/Description" tal:content="contingut/Description">
                 Description
               </span>
