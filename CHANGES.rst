@@ -1,7 +1,7 @@
 Changelog
 =========
 
-1.114 (unreleased)
+1.114 (2026-12-04)
 ------------------
 
 * [FIX] Cerca filtrada en col·leccions (search_filtered_content_pretty): error
