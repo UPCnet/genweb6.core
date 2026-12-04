@@ -4,7 +4,9 @@ Changelog
 1.114 (unreleased)
 ------------------
 
-- Nothing changed yet.
+* [FIX] Cerca filtrada en col·leccions (search_filtered_content_pretty): error
+  TypeError en cercar per text, perquè Title i Description hi són mètodes. Ara
+  tampoc distingeix majúscules quan es combina amb etiquetes. [Iago López]
 
 
 1.113 (2026-11-18)

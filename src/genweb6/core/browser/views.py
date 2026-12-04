@@ -400,6 +400,25 @@ class FilteredContentsSearchView(BrowserView):
         subject = item.Subject() if callable(item.Subject) else item.Subject
         return subject if subject else []
 
+    def get_item_value(self, item, name):
+        """Title, Description... d'un brain (atribut) o d'un element de
+        col·lecció (ContentListingObject, on són mètodes)."""
+        value = getattr(item, name, None)
+        if callable(value):
+            value = value()
+        return value or ''
+
+    def item_matches_query(self, item):
+        """Si totes les paraules de la cerca són al títol, la descripció o
+        les etiquetes de l'element (sense distingir majúscules)."""
+        text = (unicodedata.normalize(
+                    'NFKD', self.get_item_value(item, 'Title') + " " +
+                    self.get_item_value(item, 'Description')).lower() + " " +
+                unicodedata.normalize(
+                    'NFKD', ' '.join(self.get_item_subjects(item))).lower())
+        return all(unicodedata.normalize('NFKD', x).lower() in text
+                   for x in self.query.split())
+
     def getTags(self):
         portal = getSite()
         pc = getToolByName(portal, "portal_catalog")
@@ -495,14 +514,7 @@ class FilteredContentsSearchView(BrowserView):
 
                 # BUSCAR PER ETIQUETES (apply text filter)
                 r_results = [item for item in tmp_results
-                             if
-                             all(
-                                 unicodedata.normalize('NFKD', x)
-                                 in unicodedata.normalize(
-                                     'NFKD', item.Title + " " + item.Description).lower()
-                                 + " " + unicodedata.normalize(
-                                     'NFKD', ' '.join(self.get_item_subjects(item))).lower()
-                                 for x in self.query.split())]
+                             if self.item_matches_query(item)]
             else:
                 if self.is_collection():
                     # For collections, filter by text query
@@ -516,15 +528,8 @@ class FilteredContentsSearchView(BrowserView):
                                                    SearchableText=query,
                                                    sort_on='getObjPositionInParent')
 
-                r_results = [
-                    item for item in tmp_results
-                    if
-                    all(
-                        unicodedata.normalize('NFKD', x).
-                        lower() in unicodedata.normalize(
-                            'NFKD', item.Title + " " + item.Description).lower() + " " +
-                        unicodedata.normalize('NFKD', ' '.join(self.get_item_subjects(item))).lower()
-                        for x in self.query.split())]
+                r_results = [item for item in tmp_results
+                             if self.item_matches_query(item)]
 
             return r_results
         else:
