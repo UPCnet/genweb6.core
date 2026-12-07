@@ -1,11 +1,10 @@
 Changelog
 =========
 
-1.115 (unreleased)
+1.115 (2026-12-07)
 ------------------
 
-- Nothing changed yet.
-
+* [UPD] Añadir genweb6.leia en reinstalables [Iago López]
 
 1.114 (2026-12-04)
 ------------------
