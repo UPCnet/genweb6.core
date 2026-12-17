@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-from plone.base.interfaces.constrains import ISelectableConstrainTypes
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from Products.statusmessages.interfaces import IStatusMessage
 
 from datetime import datetime
 from plone import api
+from plone.dexterity.utils import createContent
 from plone.namedfile import NamedBlobFile
 from zope.i18n import translate
 
@@ -241,28 +241,23 @@ def build_export_zip(context, portal_types, ac_cookie=None, base_url=None):
                              base_dir=exp_path)
         zip_full_path = zip_base + '.zip'
 
-        allowed_types = [ct.id for ct in context.allowedContentTypes()]
-        disable_file = False
-        if 'File' not in allowed_types:
-            disable_file = True
-            behavior = ISelectableConstrainTypes(context)
-            behavior.setLocallyAllowedTypes(list(allowed_types + ['File']))
-
-        zip_file = api.content.create(
-            type='File',
-            title=exp_path,
-            id=plone_id,
-            container=context,
-        )
+        # El .zip se crea aunque la carpeta no permita añadir 'File' (tipos
+        # restringidos en la propia carpeta o heredados del padre): _setObject
+        # no comprueba las restricciones, a diferencia de api.content.create,
+        # y así no hay que modificar la configuración de la carpeta.
         with open(zip_full_path, 'rb') as zip_fh:
-            zip_file.file = NamedBlobFile(
-                data=zip_fh.read(),
-                filename=u'{}.zip'.format(exp_path),
-                contentType='application/zip'
+            zip_file = createContent(
+                'File',
+                id=plone_id,
+                title=exp_path,
+                file=NamedBlobFile(
+                    data=zip_fh.read(),
+                    filename=u'{}.zip'.format(exp_path),
+                    contentType='application/zip'
+                ),
             )
-
-        if disable_file:
-            behavior.setLocallyAllowedTypes(list(allowed_types))
+        context._setObject(plone_id, zip_file)
+        zip_file = context[plone_id]
 
         zip_file.reindexObject()
         transaction.commit()
